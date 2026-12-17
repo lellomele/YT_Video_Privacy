@@ -1,8 +1,14 @@
 # YT Video Privacy · 1.2.0
 
+**ITA** · Estensione per Chrome che apre i video compatibili nel lettore di YouTube in modalità di privacy avanzata. Puoi filtrare i banner, saltare automaticamente gli annunci quando YouTube lo consente e copiare un link al punto esatto del video.
+
+**ENG** · A Chrome extension that opens supported videos in YouTube’s privacy-enhanced player. You can filter banners, automatically skip ads when YouTube allows it, and copy a link to the current playback position.
+
+[Italiano](#italiano) · [English](#english)
+
 ## English
 
-YT Video Privacy opens supported YouTube videos in the privacy-enhanced embedded player. YouTube still receives playback requests. Some videos require the standard player.
+YouTube still receives your IP address and the video ID. Some videos require the standard player.
 
 1. Extract the source archive. Open `chrome://extensions` in Chrome 145 or later and enable Developer mode.
 2. Click **Load unpacked** and select the inner `YT_Video_Privacy` folder containing `manifest.json`. For the standalone extension ZIP, select the extracted folder itself.
@@ -11,6 +17,8 @@ YT Video Privacy opens supported YouTube videos in the privacy-enhanced embedded
 Run `node --test test/*.test.cjs` from the repository root with Node.js 24.
 
 ## Italiano
+
+YouTube riceve comunque il tuo indirizzo IP e l’ID del video. Alcuni video richiedono il lettore standard.
 
 **Carica la cartella YT_Video_Privacy.** Per aggiornare la stessa cartella, apri chrome://extensions, verifica il nuovo accesso a www.youtube-nocookie.com, premi Ricarica e aggiorna le schede aperte.
 

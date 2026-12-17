@@ -1,0 +1,106 @@
+:root {
+    color-scheme: light dark;
+    --testo: #142f3b;
+    --secondario: #496773;
+    --grigio: #edf3f5;
+    --bordo: #d7e3e7;
+    --carta: #fff;
+    --accento: #006853;
+    --tenue: #e3f8f2;
+    --bottone: #123647;
+    --contrasto: #fff;
+    --errore: #ad2b21;
+    font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
+    color: var(--testo);
+    background-color: var(--carta);
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --testo: #eaf3f7;
+        --secondario: #afc5ce;
+        --grigio: #223b47;
+        --bordo: #36515e;
+        --carta: #102530;
+        --accento: #70ebc6;
+        --tenue: #133f3c;
+        --bottone: #60e5bc;
+        --contrasto: #0c3034;
+        --errore: #ffada6;
+    }
+}
+* { box-sizing: border-box }
+body, h1, fieldset, legend { margin: 0; padding: 0 }
+header, footer, .riga, .percorso { display: flex; align-items: center; gap: 12px }
+header { padding-bottom: 16px; border-bottom: 1px solid var(--bordo) }
+header strong, header h1 { font-size: 19px; line-height: 1.2; letter-spacing: -.5px; font-weight: 680 }
+.versione { margin-left: auto; font-size: 12px; color: var(--secondario); font-variant-numeric: tabular-nums }
+.privacy { margin-top:10px; line-height:1.35 }
+.popup #avviso { max-height:72px; overflow:auto }
+.popup #azioni button:disabled { cursor:default; opacity:.8 }
+.popup { width: 380px }
+.popup main { padding: 18px 20px 14px }
+.guida { min-height: 100vh; display: grid; place-items: center; background: var(--grigio); padding: 4vh 12px }
+.guida main { width: min(100%, 620px); min-width: 0; background: var(--carta); border: 1px solid var(--bordo);
+    padding: clamp(18px, 4vw, 36px); border-radius: 22px; box-shadow: 0 16px 52px #0e313d0c }
+.guida h1 { margin-top: 20px; font-size: clamp(24px, 4vw, 30px); letter-spacing: -.8px; line-height: 1.25 }
+.guida p { margin: 12px 0; color: var(--secondario) }
+.guida strong { color: var(--testo) }
+.percorso { background: var(--grigio); border-radius: 12px; padding: 14px 10px; justify-content: center;
+    font-size: 13px; font-weight: 550; gap: 10px; flex-wrap: wrap }
+.percorso strong { color: var(--accento) }
+fieldset { border: 0; margin-top: 16px; min-width: 0 }
+legend { font-size: 12px; color: var(--secondario); font-weight: 660; margin-bottom: 8px; letter-spacing: .3px }
+.selettore { display: flex; border-radius: 12px; padding: 4px; background: var(--grigio); gap: 3px }
+.selettore label { flex: 1; position: relative; text-align: center; cursor: pointer; font-weight: 600 }
+.selettore input { opacity: 0; position: absolute; inset: 0; cursor: pointer; margin: 0; width: 100%; height: 100% }
+.selettore label > span { display: block; padding: 8px 3px; border-radius: 9px; color: var(--secondario) }
+.selettore label:hover span { color: var(--testo) }
+.selettore :checked + span { background: var(--bottone); color: var(--contrasto); box-shadow: 0 1px 3px #162c3614 }
+:focus-visible, .selettore :focus-visible + span { outline: 2px solid var(--accento); outline-offset: 3px }
+.stato { font-size: 13px; min-height: 20px; color: var(--secondario); margin: 10px 0 13px }
+.guida .stato { min-height: 1.5em }
+.riga { justify-content: space-between; padding: 15px 0; border-top: 1px solid var(--bordo); cursor: pointer }
+.riga:has(:disabled) { opacity: .7; cursor: default }
+small { display: block; font-size: 12px; line-height: 1.4; margin-top: 3px; color: var(--secondario) }
+.interruttore { appearance: none; flex: none; width: 40px; height: 23px; margin: 0; border-radius: 16px;
+    background: #7a8d97; padding: 3px; cursor: inherit }
+.interruttore::before { content: ""; display: block; width: 17px; height: 17px; background: white; border-radius: 50% }
+.interruttore:checked { background: var(--accento) }
+.interruttore:checked::before { transform: translateX(17px); background: var(--carta) }
+button, summary, a { cursor: pointer; font: inherit; color: var(--accento); font-weight: 600 }
+button { border: 0; border-radius: 10px; background: transparent; padding: 0 }
+button:hover { filter: brightness(1.13) }
+button:active { transform: translateY(1px) }
+.primario, .secondario { width: 100%; padding: 11px 8px; font-size: 14px; line-height: 20px }
+.primario { background: var(--bottone); color: var(--contrasto) }
+.secondario { margin-top: 7px; background: var(--tenue) }
+.tempo { display:flex; align-items:center; gap:6px; margin:12px 0 2px; font-size:13px; cursor:pointer }
+.tempo input { accent-color:var(--accento); width:16px; height:16px; margin:0 }
+.copie { display:flex; gap:8px }
+.copie button { font-size:13px }
+#avviso { color: var(--accento); margin: 0; font-size: 13px; overflow-wrap: anywhere }
+#avviso:not(:empty) { padding: 8px 0 }
+#avviso.errore { color: var(--errore) }
+footer { justify-content: space-between; margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--bordo);
+    font-size: 12px; color: var(--secondario) }
+footer .primario { width: auto; padding: 9px 24px }
+.strumento { padding-bottom:14px }
+.strumento input { display:block; font:inherit; width:100%; min-width:0; color:var(--testo);
+    background:var(--grigio); border:1px solid var(--bordo); padding:10px; border-radius:9px; margin:4px 0 10px }
+.strumento button:disabled { opacity:.55; cursor:default }
+.strumento #notaLocale { color:var(--accento); font-size:13px }
+summary { font-size: 13px }
+details { border-top: 1px solid var(--bordo); padding-top: 14px }
+@media (max-width: 420px) { .guida .selettore { font-size: 12px } }
+@media (forced-colors: active) {
+    .selettore :checked + span { outline: 2px solid Highlight }
+    .interruttore { appearance: auto }
+    .interruttore::before { display: none }
+}
+
+#lingua { font:600 12px "Segoe UI",sans-serif; color:var(--accento); background:var(--tenue); border:1px solid var(--bordo); border-radius:7px; padding:5px; cursor:pointer }
+.autore { text-align:center; font-size:12px; margin-top:10px }
+.popup main { padding-block: 12px }
+.popup header { gap:8px; padding-bottom:10px }
+.popup .riga { padding-block:10px }
+.popup footer { margin-top:10px; padding-top:10px }

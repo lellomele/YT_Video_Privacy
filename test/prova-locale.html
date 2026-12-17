@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it" data-ytvp-filtro>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prova locale · YT Video Privacy</title>
+  <link rel="stylesheet" href="../YT_Video_Privacy/stile.css">
+  <link rel="stylesheet" href="../YT_Video_Privacy/annunci.css">
+  <script src="../YT_Video_Privacy/video.js"></script>
+  <style>
+    :root {background:var(--grigio)}
+    body {max-width:980px; margin:4vh auto; padding: 18px}
+    main {display:grid; grid-template-columns: minmax(0, 1fr) 356px; gap: 20px; align-items:start}
+    article {background:var(--carta); border:1px solid var(--bordo); padding:22px; border-radius:18px}
+    h2 {margin-top:0;font-size:19px}
+    p {color:var(--secondario)}
+    li {margin:8px 0}
+    ol {padding-left:22px}
+    #esito {background:var(--tenue); color:var(--accento); font-weight:650; padding:14px; border-radius:10px}
+    #esito.errore {color:var(--errore)}
+    #campioni {display:none}
+    iframe {width:356px; max-width:100%; height:560px; border:0; border-radius:18px; background:var(--carta)}
+    @media(max-width:850px) {main {grid-template-columns: 1fr}}
+  </style>
+</head>
+<body>
+  <header><img src="../YT_Video_Privacy/icons/48.png" width="38" height="38" alt=""><h1>YT Video Privacy · Prova locale</h1></header>
+  <main>
+    <article>
+      <h2>Controlli senza rete</h2>
+      <p id="esito" role="status">Verifica in corso…</p>
+      <p>La simulazione usa il foglio di stile e le funzioni dell’estensione. L’anteprima del pannello mostra dati di esempio. Le regole di rete si verificano in Chrome dopo l’installazione.</p>
+      <h2>Link per le prove in Chrome</h2>
+      <ol>
+        <li><a href="https://www.youtube.com/watch?v=Kmgo00avvEw">Video originale · Java Swing</a></li>
+        <li><a href="https://youtu.be/Kmgo00avvEw?t=90">Link breve · partenza a 1 minuto e 30 secondi</a></li>
+        <li><a href="https://www.youtube.com/watch?feature=shared&amp;v=Kmgo00avvEw&amp;t=1m30s">Parametri in ordine diverso</a></li>
+        <li><a href="https://www.youtube.com/results?search_query=Java+Swing+Bro+Code">Cerca il video su YouTube</a></li>
+        <li><a href="https://www.youtube-nocookie.com/embed/Kmgo00avvEw">Link embed diretto (può richiedere un Referer)</a></li>
+      </ol>
+      <p>Con Auto attivo i primi tre link devono aprire il corso nel lettore con privacy avanzata. La ricerca deve restare su YouTube.</p>
+    </article>
+    <div><h2>Anteprima simulata</h2><iframe src="anteprima.html" title="Simulazione del pannello"></iframe></div>
+  </main>
+  <div id="campioni">
+    <ytd-ad-slot-renderer data-annuncio></ytd-ad-slot-renderer>
+    <ytd-rich-item-renderer data-annuncio><ytd-ad-slot-renderer></ytd-ad-slot-renderer></ytd-rich-item-renderer>
+    <ytd-rich-item-renderer data-normale><ytd-video-renderer></ytd-video-renderer></ytd-rich-item-renderer>
+    <ytd-search-pyv-renderer data-annuncio></ytd-search-pyv-renderer>
+    <ytm-ad-slot-renderer data-annuncio></ytm-ad-slot-renderer>
+    <ytd-in-feed-ad-layout-renderer data-annuncio></ytd-in-feed-ad-layout-renderer>
+    <div id="player-ads" data-annuncio></div>
+    <div id="masthead-ad" data-annuncio></div>
+    <video data-normale></video>
+    <div id="movie_player" data-normale></div>
+    <div id="secondary" data-normale></div>
+    <ytd-video-renderer data-normale></ytd-video-renderer>
+    <ytd-compact-video-renderer data-normale></ytd-compact-video-renderer>
+  </div>
+  <script>
+    const esito = document.getElementById("esito");
+    const prove = [];
+    for (const filtro of [true,false]) {
+      document.documentElement.toggleAttribute("data-ytvp-filtro", filtro);
+      for (const e of document.querySelectorAll("[data-annuncio], [data-normale]")) {
+        const nascosto = getComputedStyle(e).display === "none";
+        prove.push(nascosto === (filtro && e.hasAttribute("data-annuncio")));
+      }
+    }
+    const link = document.querySelectorAll("ol a");
+    for (let i=0; i<3; i++) {
+      const risultato = VideoYT.destinazione(VideoYT.leggiVideo(link[i].href));
+      prove.push(risultato === link[4].href + "?ytvp=1" + (i===0 ? "" : "&start=90"));
+    }
+    prove.push(VideoYT.leggiVideo(link[3].href)===null);
+    for (const extra of ["&list=PLabc","&v=Kmgo00avvEw","&lc=abc","&feature=live","&playnext=1"]) {
+      prove.push(VideoYT.leggiVideo(link[0].href + extra) === null);
+    }
+    const temporizzato = VideoYT.leggiVideo(link[0].href + "&si=privato&time_continue=85");
+    prove.push(VideoYT.condividi(temporizzato,true) === link[0].href + "&t=85");
+    prove.push(VideoYT.condividi(temporizzato,false) === link[4].href + "?start=85");
+    prove.push(VideoYT.opzioni(null).modo === "spento");
+    prove.push(VideoYT.regoleAttive({modo:"manuale",filtro:true}).join() === "annunci");
+    prove.push(VideoYT.regoleAttive({modo:"spento",filtro:true}).length === 0);
+    const superate = prove.filter(Boolean).length;
+    esito.textContent = superate + " su " + prove.length + " controlli superati in questo browser.";
+    esito.classList.toggle("errore", superate !== prove.length);
+  </script>
+</body>
+</html>

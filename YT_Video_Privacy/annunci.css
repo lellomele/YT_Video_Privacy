@@ -1,0 +1,16 @@
+/* L'attributo è applicato solo sul documento principale di YouTube.
+   I risultati ordinari e i contenuti del video restano disponibili. */
+html[data-ytvp-filtro] :is(
+    #masthead-ad, #player-ads, #panels > ytd-ads-engagement-panel-content-renderer,
+    ytd-display-ad-renderer, ytd-ad-slot-renderer, ytm-ad-slot-renderer,
+    ytd-in-feed-ad-layout-renderer, ytd-action-companion-ad-renderer,
+    ytd-promoted-video-renderer, ytd-promoted-sparkles-text-search-renderer,
+    ytd-promoted-sparkles-web-renderer, ytd-search-pyv-renderer,
+    ytd-companion-slot-renderer, ytd-banner-promo-renderer,
+    ytm-promoted-sparkles-web-renderer, ytm-promoted-video-renderer,
+    yt-ad-slot-renderer, yt-promoted-sparkles-web-renderer,
+    ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+    ytd-rich-item-renderer:has(ytd-in-feed-ad-layout-renderer)
+) {
+    display: none !important;
+}

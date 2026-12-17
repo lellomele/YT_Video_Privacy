@@ -1,0 +1,10 @@
+_metadata/
+*.zip
+*.pem
+.env*
+node_modules/
+Store_*/
+versioni/
+*.local.*
+/*.md
+!/README.md

@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "regexSubstitution": "https://www.youtube-nocookie.com/embed/\\2?ytvp=1" }
+    },
+    "condition": {
+      "regexFilter": "^https://(www\\.|m\\.)?youtube\\.com/watch\\?v=([\\w-]{11})$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": ["main_frame"],
+      "requestMethods": ["get"],
+      "excludedInitiatorDomains": ["youtube-nocookie.com"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "regexSubstitution": "https://www.youtube-nocookie.com/embed/\\1?ytvp=1&start=\\2" }
+    },
+    "condition": {
+      "regexFilter": "^https://www\\.youtube\\.com/watch\\?v=([\\w-]{11})&t=([0-9]{1,7})s?$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": ["main_frame"],
+      "requestMethods": ["get"],
+      "excludedInitiatorDomains": ["youtube-nocookie.com"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "regexSubstitution": "https://www.youtube-nocookie.com/embed/\\1?ytvp=1&start=\\2" }
+    },
+    "condition": {
+      "regexFilter": "^https://youtu\\.be/([\\w-]{11})\\?t=([0-9]{1,7})s?$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": ["main_frame"],
+      "requestMethods": ["get"],
+      "excludedInitiatorDomains": ["youtube-nocookie.com"]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "regexSubstitution": "https://www.youtube-nocookie.com/embed/\\1?ytvp=1" }
+    },
+    "condition": {
+      "regexFilter": "^https://youtu\\.be/([\\w-]{11})$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": ["main_frame"],
+      "requestMethods": ["get"],
+      "excludedInitiatorDomains": ["youtube-nocookie.com"]
+    }
+  }
+]

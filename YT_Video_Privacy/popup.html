@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YT Video Privacy</title>
+  <link rel="stylesheet" href="stile.css">
+  <script defer src="video.js"></script>
+  <script defer src="lingua.js"></script>
+  <script defer src="pannello.js"></script>
+</head>
+<body class="popup">
+  <main>
+    <header>
+      <img src="icons/marchio.svg" width="36" height="36" alt="">
+      <h1>YT Video Privacy</h1>
+      <span class="versione"></span>
+      <select id="lingua" aria-label="Language / Lingua"><option value="en" lang="en">ENG</option><option value="it" lang="it">ITA</option></select>
+    </header>
+    <fieldset id="comandi" disabled>
+      <legend><span data-it="Apertura video">Open videos</span></legend>
+      <div class="selettore">
+        <label><input type="radio" name="modo" value="automatico"><span>Auto</span></label>
+        <label><input type="radio" name="modo" value="manuale"><span><span data-it="Manuale">Manual</span></span></label>
+        <label><input type="radio" name="modo" value="spento"><span>Off</span></label>
+      </div>
+      <p class="stato" id="stato" aria-live="polite"></p>
+      <label class="riga">
+        <span><strong><span data-it="Filtra gli annunci">Filter ads</span></strong><small><span data-it="Nasconde banner e usa «Salta» se disponibile.">Hide banners and click “Skip” when available.</span></small></span>
+        <input type="checkbox" class="interruttore" id="filtro" role="switch">
+      </label>
+    </fieldset>
+    <section id="azioni" hidden>
+      <button type="button" class="primario" id="apri"></button>
+      <div id="condividi">
+        <label class="tempo"><input type="checkbox" id="istante"> <span data-it="Usa la posizione attuale per la copia">Copy from the current playback position</span></label>
+        <div class="copie">
+          <button type="button" class="secondario" id="copia"><span data-it="Copia embed">Copy embed</span></button>
+          <button type="button" class="secondario" id="normale"><span data-it="Copia YouTube">Copy YouTube</span></button>
+        </div>
+      </div>
+    </section>
+    <p id="avviso" role="status"></p>
+    <small class="privacy"><span data-it="Aprendo il link, youtube-nocookie.com riceve IP, ID video, ID estensione ed eventuale tempo iniziale.">When opened, youtube-nocookie.com receives your IP address, video ID, extension ID and optional start time.</span></small>
+    <footer><button id="info" type="button"><span data-it="Guida e privacy">Help and privacy</span></button><span><span data-it="Alt + Maiusc + Y">Alt + Shift + Y</span></span></footer>
+    <small class="autore">© prof. Ing. Raffaele Mele</small>
+  </main>
+</body>
+</html>

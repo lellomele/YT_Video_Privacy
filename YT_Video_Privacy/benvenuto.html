@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up YT Video Privacy</title>
+  <link rel="stylesheet" href="stile.css">
+  <script defer src="video.js"></script>
+  <script defer src="lingua.js"></script>
+  <script defer src="pannello.js"></script>
+  <script defer src="verifica.js"></script>
+  <script defer src="converti.js"></script>
+</head>
+<body class="guida">
+  <main>
+    <header>
+      <img src="icons/marchio.svg" width="40" height="40" alt="">
+      <strong>YT Video Privacy</strong>
+      <span class="versione"></span>
+      <select id="lingua" aria-label="Language / Lingua"><option value="en" lang="en">ENG</option><option value="it" lang="it">ITA</option></select>
+    </header>
+    <h1><span data-it="Come vuoi aprire i video?">How do you want to open videos?</span></h1>
+    <p><span data-it="Puoi cercare i video su YouTube come sempre. Quando ne scegli uno, l’estensione può aprirlo nel lettore con privacy avanzata.">Search YouTube as usual. When you select a video, the extension can open it in the privacy-enhanced player.</span></p>
+    <div class="percorso" aria-label="Video destination">
+      <span>youtube.com</span><span aria-hidden="true">→</span>
+      <strong>youtube-nocookie.com</strong>
+    </div>
+    <p><strong><span data-it="Prima di attivare la conversione">Before enabling conversion</span></strong><br>
+      <span data-it="Il lettore youtube-nocookie.com di YouTube riceve il tuo indirizzo IP, l’ID del video e l’eventuale tempo iniziale. Per identificare il plugin, Chrome invia al lettore anche l’ID dell’estensione nel Referer. Questo vale anche per i video non in elenco. L’estensione salva solo le preferenze su questo dispositivo.">The YouTube player at youtube-nocookie.com receives your IP address, the video ID and optional start time. Chrome also sends the extension ID in the Referer header to identify the extension. This also applies to unlisted videos. Only preferences are stored on this device.</span></p>
+    <fieldset id="comandi" disabled>
+      <legend><span data-it="Modalità">Mode</span></legend>
+      <div class="selettore">
+        <label><input type="radio" name="modo" value="automatico"><span><span data-it="Automatico">Automatic</span></span></label>
+        <label><input type="radio" name="modo" value="manuale"><span><span data-it="Manuale">Manual</span></span></label>
+        <label><input type="radio" name="modo" value="spento"><span><span data-it="Disattivato">Off</span></span></label>
+      </div>
+      <p id="stato" class="stato" aria-live="polite"></p>
+      <label class="riga">
+        <span><strong><span data-it="Filtra gli annunci">Filter ads</span></strong><small><span data-it="Nasconde riquadri, blocca richieste pubblicitarie note e preme «Salta» quando il lettore lo consente.">Hide banners, block known ad requests and click “Skip” when the player allows it.</span></small></span>
+        <input type="checkbox" class="interruttore" id="filtro" role="switch">
+      </label>
+    </fieldset>
+    <p id="avviso" role="status"></p>
+    <details class="strumento">
+      <summary><span data-it="Converti un link senza aprirlo">Convert a link without opening it</span></summary>
+      <p><span data-it="La conversione avviene qui, anche con Auto disattivato. La pagina non salva il link.">Conversion runs locally even when Auto is off. This page does not store the link.</span></p>
+      <label for="origine"><span data-it="Indirizzo del video YouTube">YouTube video URL</span></label>
+      <input id="origine" type="url" autocomplete="off" spellcheck="false" maxlength="4096" placeholder="https://youtu.be/Kmgo00avvEw?t=90">
+      <label for="risultato"><span data-it="Link youtube-nocookie.com">youtube-nocookie.com link</span></label>
+      <input id="risultato" type="text" readonly spellcheck="false">
+      <div class="copie">
+        <button id="copiaLocale" type="button" class="secondario" disabled><span data-it="Copia link">Copy link</span></button>
+        <button id="pulisci" type="button" class="secondario"><span data-it="Cancella">Clear</span></button>
+      </div>
+      <p role="status" id="notaLocale"></p>
+    </details>
+    <details>
+      <summary><span data-it="Diagnostica, ritorno a YouTube e limiti">Diagnostics, returning to YouTube and limitations</span></summary>
+      <p><span data-it="Per condividere il video scegli">To share a video, choose</span> <strong><span data-it="Copia YouTube">Copy YouTube</span></strong> <span data-it="o">or</span> <strong><span data-it="Copia embed">Copy embed</span></strong> <span data-it="dal pannello. Seleziona la casella della posizione attuale per includere il punto in cui sei arrivato.">in the popup. Select the playback position checkbox to share the current timestamp.</span></p>
+      <p><span data-it="Premi">Press</span> <strong><span data-it="Alt + Maiusc + Y">Alt + Shift + Y</span></strong> <span data-it="o apri l’icona dell’estensione. Scegli">or click the extension icon. Choose</span> <strong><span data-it="Apri su YouTube per questa volta">Open on YouTube this time</span></strong> <span data-it="se il video richiede l’accesso, il lettore dà errore o vuoi leggere i commenti.">if the video requires sign-in, the player shows an error or you want to read comments.</span></p>
+      <p><span data-it="I link embed copiati possono richiedere una pagina incorporante. Per condividere usa preferibilmente Copia YouTube. Gli spot possono comparire anche in modalità privacy avanzata. YouTube segnala che bloccare gli annunci viola i suoi termini e può impedire la riproduzione. Per sospendere tutte le funzioni scegli Disattivato, poi ricarica la pagina.">Copied embed links may require a host page. Use Copy YouTube for sharing. Ads may appear even in privacy-enhanced mode. YouTube states that blocking ads violates its terms and may prevent playback. To pause all features, select Off and reload the page.</span></p>
+      <p><a href="https://support.google.com/youtube/answer/14129599?hl=en" target="_blank" rel="noreferrer"><span data-it="Indicazioni di YouTube">YouTube guidance</span></a></p>
+      <button id="prova" type="button" class="secondario" hidden><span data-it="Verifica le regole in Chrome">Check Chrome rules</span></button>
+      <p role="status" id="esito"></p>
+    </details>
+    <footer><span><span data-it="Le modifiche si salvano automaticamente.">Changes are saved automatically.</span></span><button type="button" class="primario" id="chiudi"><span data-it="Fine">Done</span></button></footer>
+    <small class="autore">© prof. Ing. Raffaele Mele</small>
+  </main>
+</body>
+</html>
